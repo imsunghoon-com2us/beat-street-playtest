@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity Web Player | Beat Street</title>
+  
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #100e24; }
+  canvas#unity-canvas {
+    position: fixed !important;
+    inset: 50% auto auto 50% !important;
+    transform: translate(-50%, -50%);
+    width: min(100vw, 177.7778dvh) !important;
+    height: min(56.25vw, 100dvh) !important;
+    touch-action: none;
+  }
+  #beat-street-account {
+    width: min(420px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    box-sizing: border-box; text-align: left; overflow: auto;
+    padding: clamp(12px, 3vw, 24px);
+    border: 1px solid #45ffdc; border-radius: 12px;
+    background: #201934; color: #fff8ed; font: 16px system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  #beat-street-account::backdrop { background: #100e24bb; }
+  #beat-street-account h1 { margin: 0 0 6px; color: #45ffdc; font-size: 1.35rem; }
+  #beat-street-account p { margin: 6px 0; }
+  #beat-street-account label { display: grid; gap: 4px; margin: 8px 0; }
+  #beat-street-account input, #beat-street-account button {
+    font: inherit; min-height: 44px; box-sizing: border-box; border-radius: 6px;
+    border: 1px solid #a293af; padding: 6px 10px;
+  }
+  #beat-street-account button { background: #45ffdc; color: #100e24; font-weight: 650; }
+  #beat-street-account button:disabled { opacity: .55; }
+  #beat-street-account [hidden] { display: none !important; }
+  #beat-street-account .account-actions { margin-top: 10px; }
+  #beat-street-account details { border-bottom: 1px solid #a293af; }
+  #beat-street-account summary { cursor: pointer; padding: 11px 0; }
+  #beat-street-account .legal-copy {
+    white-space: pre-wrap; overflow: auto; max-height: min(240px, 32dvh);
+    padding: 8px 10px; margin-bottom: 8px; background: #100e24;
+    font-size: .9rem; line-height: 1.5;
+  }
+  #beat-street-account label.consent-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  #beat-street-account .consent-check input { min-height: 0; width: 20px; height: 20px; margin: 0; flex: none; }
+</style>
+</head>
+  <body style="text-align: center; padding: 0; border: 0; margin: 0;">
+    <canvas id="unity-canvas" width="960" height="540" tabindex="-1" style="width: 960px; height: 540px; background: #231F20"></canvas>
+    <script src="Build/beat-street.loader.js"></script>
+    <script>
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        // Mobile device style: fill the whole browser client area with the game canvas:
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        // The page sets a responsive viewport in its head.
+
+        var canvas = document.querySelector("#unity-canvas");
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
+        canvas.style.position = "fixed";
+
+        document.body.style.textAlign = "left";
+
+      }
+
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/beat-street.data.unityweb",
+        frameworkUrl: "Build/beat-street.framework.js.unityweb",
+        codeUrl: "Build/beat-street.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Beat Street",
+        productVersion: "0.1.0",
+        // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
+        // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
+      }).then((unityInstance) => { window.beatStreetUnity = unityInstance;
+      }).catch((message) => {
+        alert(message);
+      });
+    </script>
+  </body>
+</html>
